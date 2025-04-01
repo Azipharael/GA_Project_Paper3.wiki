@@ -2,7 +2,10 @@
 
 > Your project plan
 
---------
+* Metagenomic assembly 
+* Binning of assembly 
+* Phylogenetic placement of bins 
+* RNA expression analysis of assembled genomes
 
 > What is the aim of your project? What question(s) do you want to answer with your research?
 
