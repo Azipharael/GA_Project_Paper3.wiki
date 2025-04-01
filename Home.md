@@ -42,6 +42,7 @@ jgi_summarize_bam_contig_depths --outputDepth depth.txt mapped.bam
 metabat2 -i assembly/scaffold.fa -a depth.txt -o bins -t 16
 
 - QC
+
 checkm lineage_wf bins/ checkm_out/
 
 - Phylogeny
