@@ -1,8 +1,8 @@
-#Paper 3
+> Paper 3
 
 Your project plan
 
-#What is the aim of your project? What question(s) do you want to answer with your research?
+> What is the aim of your project? What question(s) do you want to answer with your research?
 
   What are “dead zones” in the Gulf of Mexico, and on what aspects of them did the authors focus?
 
@@ -22,7 +22,7 @@ Your project plan
   
   Summarizing what steps are involved, what structure of working directory would be practical?
 
-#What type of analyses will you perform in order to answer these questions? And in which order? Which softwares will you use? Are there any time bottlenecks? If so, can you identify any analyses that will require longer times?
+> What type of analyses will you perform in order to answer these questions? And in which order? Which softwares will you use? Are there any time bottlenecks? If so, can you identify any analyses that will require longer times?
 
 - Preprocessing
 
@@ -65,11 +65,11 @@ Based on the appedix:
 - Binning - Software: Metabat 30 min
 - Assembly evaluation - Software: CheckM/Quast 45 min - 2h
 
-#What is the time frame for your project? Can you define some time checkpoints for when you should have finished certain analyses? When do you need to have finished running all the softwares so you can start to analyse the data?
+> What is the time frame for your project? Can you define some time checkpoints for when you should have finished certain analyses? When do you need to have finished running all the softwares so you can start to analyse the data?
 
 DNA Assembley will be the singular defining checkpoint.
 
-#What types of data will you be handling? How much space do you need in order to store the data? (You might not know that in advance, but pay attention to this as you Work and manage your available space!)
+> What types of data will you be handling? How much space do you need in order to store the data? (You might not know that in advance, but pay attention to this as you Work and manage your available space!)
 
   Type of Data
 •	Sequencing Technologies:
@@ -88,13 +88,15 @@ DNA Assembley will be the singular defining checkpoint.
   o	Six stations (D1, D2, D3, E2, E2A, E4) representing hypoxic (low DO) and oxic (normal DO) conditions.
   o	Samples collected near the oxygen minimum layer (bottom waters, 8–30 m depth).
 
-- How will you organise your data? (see “Project Organization”)
+> How will you organise your data? (see “Project Organization”)
 
-????????
+---------
 
-Your goals/hypotheses
+> Your goals/hypotheses
 
-A section for each analysis you run (quality control, assembly, RNA mapping, etc.) with explanations on methods you are using, the results you got, a short discussion about them, etc.
+---------
+
+> A section for each analysis you run (quality control, assembly, RNA mapping, etc.) with explanations on methods you are using, the results you got, a short discussion about them, etc.
 
 Based on the appedix:
 - Reads Quality Control - Software: FastQC / Trimmomatic
@@ -102,7 +104,7 @@ Based on the appedix:
 - Binning - Software: Metabat
 - Assembly evaluation - Software: CheckM/Quast 
 
-Any general thoughts, discussions, speculation, etc. that you may have about the
+> Any general thoughts, discussions, speculation, etc. that you may have about the
 project and your overall results 
 
 ----------
