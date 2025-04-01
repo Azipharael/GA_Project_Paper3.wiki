@@ -1,6 +1,8 @@
 > Paper 3
 
-Your project plan
+> Your project plan
+
+--------
 
 > What is the aim of your project? What question(s) do you want to answer with your research?
 
