@@ -57,31 +57,33 @@ Per Base Sequence Content:
 Per Sequence GC Content:
 - A normal GC distribution follows the expected pattern for the species or sample type. Here it is almost perfect but there is still an overrepresentation of the GC content which means there could be contamination or unexpected sequence composition.
 
-**RNA untrimmed QC**
+**RNA trimmed QC**
 > SRR4342137.1_fastqc / SRR4342137.2_fastqc
 
+The second sequence of the pair is worse than the first, specifically in base quality and GC content.
+
 Per Base Sequence Quality:
-- The quality scores are not good because they drop significantly in the 3'end.
+- The quality scores across all bases appear good because they are mostly above Q30 (green zone). Indicating that trimming provides better results.
 
 Per Sequence Quality Scores:
 - Most sequences have a high mean quality score of 37 (above Q30), so the dataset is of good quality.
 
 Per Base Sequence Content:
-- All four nucleotide bases (A, T, G, C) flucuate heavily. (Any bias (e.g., overrepresentation of G or C) may indicate adapter contamination or amplification biases)
+- All four nucleotide bases (A, T, G, C) flucuate slightly, an improvement with the trimming. (Any bias (e.g., overrepresentation of G or C) may indicate adapter contamination or amplification biases)
 
 Per Sequence GC Content:
-- A normal GC distribution follows the expected pattern for the species or sample type. Here it is almost perfect but there is still an overrepresentation of the GC content which means there could be contamination or unexpected sequence composition.
+- A normal GC distribution follows the expected pattern for the species or sample type. Here it is good enough.
 
 > SRR4342139.1_fastqc / SRR4342139.2_fastqc
 
 Per Base Sequence Quality:
-- The quality scores are not good because they drop significantly in the 3'end.
+- The quality scores across all bases appear good because they are mostly above Q30 (green zone). Indicating that trimming provides better results.
 
 Per Sequence Quality Scores:
 - Most sequences have a high mean quality score of 37 (above Q30), so the dataset is of good quality.
 
 Per Base Sequence Content:
-- All four nucleotide bases (A, T, G, C) flucuate heavily. (Any bias (e.g., overrepresentation of G or C) may indicate adapter contamination or amplification biases)
+- All four nucleotide bases (A, T, G, C) flucuate slightly, an improvement with the trimming. (Any bias (e.g., overrepresentation of G or C) may indicate adapter contamination or amplification biases)
 
 Per Sequence GC Content:
-- A normal GC distribution follows the expected pattern for the species or sample type. Here it is almost perfect but there is still an overrepresentation of the GC content which means there could be contamination or unexpected sequence composition.
+- A normal GC distribution follows the expected pattern for the species or sample type. Here it is good enough.
