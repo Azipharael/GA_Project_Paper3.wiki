@@ -32,18 +32,20 @@
 - Preprocessing
 
 Reads Quality Control - Software: FastQC
+- FastQC assesses the quality of sequencing reads by analyzing base quality scores, GC content, sequence duplication levels, adapter contamination, etc.
 1. On DNA trimmed sequences
 2. On RNA untrimmed sequences
 
 Reads Trimming - Software: Trimmomatic
+- Trimmomatic is used to remove adapters, low-quality bases, and artifacts from raw sequencing reads
 1. Trimming the untrimmed RNA
 
 Reads Quality Control - Software: FastQC
+- Runs FastQC again after trimming to ensure that adapters and poor-quality bases were successfully removed.
 1. On RNA trimmmed sequences
 
-- Assembly
-
 DNA assembly using short reads - Software: Megahit
+- MEGAHIT assembles short-read DNA sequences into longer contiguous sequences (contigs) by using an optimized de Bruijn graph algorithm.
 
 - QC on the assembly
 
