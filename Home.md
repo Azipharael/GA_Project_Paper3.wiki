@@ -31,13 +31,19 @@
 
 - Preprocessing
 
-fastqc raw_*.fastq.gz
-scythe -a adapters.fa raw_R1.fastq.gz > trimmed_R1.fq
-sickle pe -f trimmed_R1.fq -r trimmed_R2.fq -t sanger -o clean_R1.fq -p clean_R2.fq -q 30 -l 50
+Reads Quality Control - Software: FastQC
+1. On DNA trimmed sequences
+2. On RNA untrimmed sequences
+
+Reads Trimming - Software: Trimmomatic
+1. Trimming the untrimmed RNA
+
+Reads Quality Control - Software: FastQC
+1. On RNA trimmmed sequences
 
 - Assembly
 
-idba_ud -r clean_*.fq -o assembly --mink 65 --maxk 105 --step 10
+DNA assembly using short reads - Software: Megahit
 
 - Binning
 
