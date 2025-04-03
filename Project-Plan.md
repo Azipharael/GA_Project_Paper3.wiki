@@ -45,6 +45,8 @@ Reads Quality Control - Software: FastQC
 
 DNA assembly using short reads - Software: Megahit
 
+- QC on the assembly
+
 - Binning
 
 bwa index assembly/scaffold.fa
@@ -70,12 +72,14 @@ emapper.py -i bin1_anno/bin1.faa -o bin1_eggnog --cpu 16
 
 bwa mem bins/bin.1.fa rna_R1.fq rna_R2.fq | samtools sort -o bin1_rna.bam
 featureCounts -a bin1_anno/bin1.gff -o bin1_counts.txt bin1_rna.bam
+HTseq - takes the output from prokka 
 
 Based on the appedix:
 - Reads Quality Control - Software: FastQC 15 min
 - DNA assembly - Software: Megahit 6h
 - Binning - Software: Metabat 30 min
 - Assembly evaluation - Software: CheckM/Quast 45 min - 2h
+- GTDB-tk - phylogeny software
 
 > What is the time frame for your project? Can you define some time checkpoints for when you should have finished certain analyses? When do you need to have finished running all the softwares so you can start to analyse the data?
 
@@ -84,20 +88,33 @@ DNA Assembley will be the singular defining checkpoint.
 > What types of data will you be handling? How much space do you need in order to store the data? (You might not know that in advance, but pay attention to this as you Work and manage your available space!)
 
   Type of Data
+
 •	Sequencing Technologies:
+
   o	DNA Sequencing: Illumina HiSeq 2000 (short-read, paired-end, 100 bp reads, 180 bp insert size).
+
   o	RNA Sequencing (RNA-seq): Illumina HiSeq 2000 (short-read, paired-end, 100 bp reads).
+
 •	Data Type:
+
   o	Metagenomics (DNA): Whole-genome shotgun sequencing of microbial communities.
+
   o	Metatranscriptomics (RNA): mRNA sequencing (after rRNA depletion) to assess gene expression.
 
   Biological Source
+
 •	Sample Type: Seawater from the northern Gulf of Mexico (nGOM) hypoxic zone.
+
 •	Collection Method:
+
   o	10 liters of seawater per sample, pre-filtered through a 2.7 µm GF/D filter and concentrated on 0.22 µm Sterivex filters.
+
   o	Filters were preserved in RNAlater and stored at -20°C until extraction.
+
 •	Sites Sampled:
+
   o	Six stations (D1, D2, D3, E2, E2A, E4) representing hypoxic (low DO) and oxic (normal DO) conditions.
+
   o	Samples collected near the oxygen minimum layer (bottom waters, 8–30 m depth).
 
 > How will you organise your data? (see “Project Organization”)
