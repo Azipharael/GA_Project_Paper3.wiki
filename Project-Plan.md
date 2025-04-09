@@ -1,142 +1,110 @@
-> Paper 3
+# Paper 3
 
-> Your project plan
+## Analyses that we will perform:
+________________________________________
 
-* Metagenomic assembly 
-* Binning of assembly 
-* Phylogenetic placement of bins 
-* RNA expression analysis of assembled genomes
+### Preprocessing
 
-> What is the aim of your project? What question(s) do you want to answer with your research?
+Reads Quality Control – FastQC
 
-  What are “dead zones” in the Gulf of Mexico, and on what aspects of them did the authors focus?
+1. Run on DNA trimmed reads.
 
-  What different kinds of sequencing data were used for the genome assembly? Why did they use more than one technique?
+2. Run on RNA untrimmed reads.
 
-  In our lab we will use a subset of the data from the paper. Do you think it will influence the outcome/your results?
-  
-  What is read trimming and why is it useful?
-  
-  What is the first major step? How is metagenome assembly different from eukaryotic genome assembly?
-  
-  What is binning? What steps are involved?
-  
-  What are the steps involved in assigning genomes to various taxonomic units?
-  
-  What are the metabolic functions discovered in the study? How would you do it in practice?
-  
-  Summarizing what steps are involved, what structure of working directory would be practical?
+> Assess the quality of raw sequencing reads, including base quality, GC content, adapter contamination, and sequence duplication.
 
-> What type of analyses will you perform in order to answer these questions? And in which order? Which softwares will you use? Are there any time bottlenecks? If so, can you identify any analyses that will require longer times?
+3. Reads Trimming – Trimmomatic
 
-- Preprocessing
+> Clean RNA reads by removing low-quality bases and sequencing adapters to ensure reliable downstream analysis.
+Post-Trimming Quality Control – FastQC
 
-Reads Quality Control - Software: FastQC
-- FastQC assesses the quality of sequencing reads by analyzing base quality scores, GC content, sequence duplication levels, adapter contamination, etc.
-1. On DNA trimmed sequences
-2. On RNA untrimmed sequences
+4. Reassess RNA reads after trimming to confirm that quality issues have been resolved.
 
-Reads Trimming - Software: Trimmomatic
-- Trimmomatic is used to remove adapters, low-quality bases, and artifacts from raw sequencing reads
-1. Trimming the untrimmed RNA
+### DNA Assembly and Binning
 
-Reads Quality Control - Software: FastQC
-- Runs FastQC again after trimming to ensure that adapters and poor-quality bases were successfully removed.
-1. On RNA trimmmed sequences
+1. DNA Assembly – MEGAHIT
 
-DNA assembly using short reads - Software: Megahit
-- MEGAHIT assembles short-read DNA sequences into longer contiguous sequences (contigs) by using an optimized de Bruijn graph algorithm.
+> Assemble high-quality DNA reads into longer contigs using an optimized algorithm for complex metagenomic data.
 
-- QC on the assembly
+2. Assembly Quality Control – CheckM / Quast
 
-- Binning
+> Evaluate the assembly’s completeness, contamination, and structural metrics like N50 to ensure high-quality genome recovery.
 
-bwa index assembly/scaffold.fa
-bwa mem assembly/scaffold.fa clean_R1.fq clean_R2.fq | samtools sort -o mapped.bam
-jgi_summarize_bam_contig_depths --outputDepth depth.txt mapped.bam
-metabat2 -i assembly/scaffold.fa -a depth.txt -o bins -t 16
+3. Read Mapping for Binning
 
-- QC
+> Align cleaned DNA reads back to the assembled contigs to determine coverage depth, which helps distinguish different genomes in the community.
 
-checkm lineage_wf bins/ checkm_out/
+4. Genome Binning – Metabat2
 
-- Phylogeny
+> Group contigs into individual genome bins based on sequence composition and read coverage patterns.
 
-phylosift all --dir phylo bins/bin.1.fa
-raxmlHPC -s phylo/concatenated.aln -n tree -m PROTCATLG -p 12345
+5. Genome Bin Quality Assessment – CheckM
 
-- Annotation
+> Check each genome bin for completeness and contamination using lineage-specific marker genes.
 
-prokka --outdir bin1_anno --prefix bin1 bins/bin.1.fa
-emapper.py -i bin1_anno/bin1.faa -o bin1_eggnog --cpu 16
+### Phylogeny
 
-- Activity
+1. Ribosomal Marker Identification – Phylosift
 
-bwa mem bins/bin.1.fa rna_R1.fq rna_R2.fq | samtools sort -o bin1_rna.bam
-featureCounts -a bin1_anno/bin1.gff -o bin1_counts.txt bin1_rna.bam
-HTseq - takes the output from prokka 
+> Identify conserved ribosomal protein genes from bins for phylogenetic tree construction.
+Phylogenetic Tree Building – RAxML or GTDB-Tk
 
-Based on the appedix:
-- Reads Quality Control - Software: FastQC 15 min
-- DNA assembly - Software: Megahit 6h
-- Binning - Software: Metabat 30 min
-- Assembly evaluation - Software: CheckM/Quast 45 min - 2h
-- GTDB-tk - phylogeny software
+> Construct a genome-based tree to determine evolutionary relationships and assign taxonomy to uncultivated microbial lineages.
 
-> What is the time frame for your project? Can you define some time checkpoints for when you should have finished certain analyses? When do you need to have finished running all the softwares so you can start to analyse the data?
+### Genome Annotation
 
-DNA Assembley will be the singular defining checkpoint.
+1. Structural and Functional Annotation – Prokka
 
-> What types of data will you be handling? How much space do you need in order to store the data? (You might not know that in advance, but pay attention to this as you Work and manage your available space!)
+> Predict genes, rRNAs, tRNAs, and assign preliminary function to each gene in a bin.
+Functional Enrichment – eggNOG-mapper
 
-  Type of Data
+> Map genes to functional databases (e.g., KEGG, COG) to infer pathways and potential metabolic roles.
 
-•	Sequencing Technologies:
+### Activity Analysis (Metatranscriptomics)
 
-  o	DNA Sequencing: Illumina HiSeq 2000 (short-read, paired-end, 100 bp reads, 180 bp insert size).
+1. RNA Read Mapping
 
-  o	RNA Sequencing (RNA-seq): Illumina HiSeq 2000 (short-read, paired-end, 100 bp reads).
+> Map RNA reads back to the genome bins to identify which genes are being actively transcribed in each environmental condition.
 
-•	Data Type:
+2. Gene Expression Quantification – featureCounts / HTSeq
 
-  o	Metagenomics (DNA): Whole-genome shotgun sequencing of microbial communities.
+> Count how many RNA reads align to each gene to quantify transcriptional activity across different environmental samples.
+________________________________________
 
-  o	Metatranscriptomics (RNA): mRNA sequencing (after rRNA depletion) to assess gene expression.
+## Time Frame and Checkpoints
 
-  Biological Source
+> Defining Checkpoint: Completion of DNA assembly is a major milestone that enables binning, annotation, and RNA mapping.
 
-•	Sample Type: Seawater from the northern Gulf of Mexico (nGOM) hypoxic zone.
+Estimated Time per Step (based on the paper’s appendix):
+•	Reads QC: 15 min
+•	RNA trimming: ~30 min
+•	DNA assembly: ~6 hours
+•	Binning: ~30 min
+•	Assembly evaluation: 45 min – 2 hours
+•	Annotation: 1–2 hours per bin
+•	RNA mapping and quantification: 1–3 hours per sample
+•	Phylogenetic placement: several hours depending on size
+________________________________________
 
-•	Collection Method:
+## Type of Data
 
-  o	10 liters of seawater per sample, pre-filtered through a 2.7 µm GF/D filter and concentrated on 0.22 µm Sterivex filters.
+Sequencing Technologies
 
-  o	Filters were preserved in RNAlater and stored at -20°C until extraction.
+> DNA: Illumina HiSeq 2000, paired-end 100 bp reads, 180 bp insert size
 
-•	Sites Sampled:
+> RNA: Illumina HiSeq 2000, paired-end 100 bp reads, after rRNA depletion
 
-  o	Six stations (D1, D2, D3, E2, E2A, E4) representing hypoxic (low DO) and oxic (normal DO) conditions.
+Data Type
 
-  o	Samples collected near the oxygen minimum layer (bottom waters, 8–30 m depth).
+> Metagenomics (DNA): Whole-genome shotgun sequencing of microbial communities
 
-> How will you organise your data? (see “Project Organization”)
+> Metatranscriptomics (RNA): Sequencing of community mRNA to assess gene expression in situ
+________________________________________
 
----------
-
-> Your goals/hypotheses
-
----------
-
-> A section for each analysis you run (quality control, assembly, RNA mapping, etc.) with explanations on methods you are using, the results you got, a short discussion about them, etc.
-
-Based on the appedix:
-- Reads Quality Control - Software: FastQC / Trimmomatic
-- DNA assembly - Software: Megahit 
-- Binning - Software: Metabat
-- Assembly evaluation - Software: CheckM/Quast 
-
-> Any general thoughts, discussions, speculation, etc. that you may have about the
-project and your overall results 
-
-----------
-
+Biological Source:
+•	Environment: Northern Gulf of Mexico (nGOM) hypoxic coastal zone
+•	Sample Type: Seawater (10 L), filtered through 2.7 µm prefilter and 0.22 µm Sterivex filter
+•	Preservation: Filters stored in RNAlater at −20°C
+•	Sampling Sites:
+o	Six stations (D1, D2, D3, E2, E2A, E4) representing both hypoxic and oxic water layers
+o	Samples collected from near-bottom waters (depths of 8–30 m)
