@@ -76,13 +76,21 @@ ________________________________________
 > Defining Checkpoint: Completion of DNA assembly is a major milestone that enables binning, annotation, and RNA mapping.
 
 Estimated Time per Step (based on the paper’s appendix):
+
 •	Reads QC: 15 min
+
 •	RNA trimming: ~30 min
+
 •	DNA assembly: ~6 hours
+
 •	Binning: ~30 min
+
 •	Assembly evaluation: 45 min – 2 hours
+
 •	Annotation: 1–2 hours per bin
+
 •	RNA mapping and quantification: 1–3 hours per sample
+
 •	Phylogenetic placement: several hours depending on size
 ________________________________________
 
@@ -102,9 +110,15 @@ Data Type
 ________________________________________
 
 Biological Source:
+
 •	Environment: Northern Gulf of Mexico (nGOM) hypoxic coastal zone
+
 •	Sample Type: Seawater (10 L), filtered through 2.7 µm prefilter and 0.22 µm Sterivex filter
+
 •	Preservation: Filters stored in RNAlater at −20°C
+
 •	Sampling Sites:
+
 o	Six stations (D1, D2, D3, E2, E2A, E4) representing both hypoxic and oxic water layers
+
 o	Samples collected from near-bottom waters (depths of 8–30 m)
