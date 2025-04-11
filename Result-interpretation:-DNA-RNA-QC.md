@@ -1,3 +1,5 @@
+# QC of DNA and RNA
+
 **DNA trimmed QC**
 > SRR4342133_1.paired.trimmed.fastq.gz / SRR4342133_2.paired.trimmed.fastq.gz
 
@@ -87,3 +89,21 @@ Per Base Sequence Content:
 
 Per Sequence GC Content:
 - A normal GC distribution follows the expected pattern for the species or sample type. Here it is good enough.
+
+# DNA assembly QC
+
+What’s good:
+
+1. No Ns: A clean assembly with no undetermined bases.
+
+2. Some long contigs: A few contigs ≥ 100 kb and ≥ 50 kb suggest assembly succeeded in some regions.
+
+3. GC content looks biologically reasonable.
+
+What’s not ideal:
+
+1. Low N50 (1.5 kb): Indicates the assembly is highly fragmented. Typically, you'd aim for 10–50 kb or more for a better-quality draft genome.
+
+2. Very high number of contigs: 74k+ is on the high end, indicating short read lengths or a complex/metagenomic sample, or perhaps insufficient filtering.
+
+3. L50 of 11,904: It takes nearly 12,000 contigs to cover half the genome. For a high-quality assembly, you'd want this number much lower.
