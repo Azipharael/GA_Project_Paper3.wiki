@@ -90,7 +90,7 @@ Per Base Sequence Content:
 Per Sequence GC Content:
 - A normal GC distribution follows the expected pattern for the species or sample type. Here it is good enough.
 
-# DNA assembly QC
+# QC of DNA Assembly
 
 What’s good:
 
