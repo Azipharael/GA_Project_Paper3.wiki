@@ -9,4 +9,10 @@ Steps done:
   - Discard reads shorter than 36bp
 - RNA trimmed QC using FastQC
 - DNA assembly using MegaHit
+- Second DNA Assembly using different parameters
 - DNA assembly QC using QUAST
+- Second DNA assembly QC
+- DNA binning using MetaBat
+- Second DNA binning using the different assembly
+- DNA binning QC using CheckM
+- Second DNA binning QC 
