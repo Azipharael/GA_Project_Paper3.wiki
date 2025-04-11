@@ -8,3 +8,5 @@ Steps done:
   - 4-base sliding window cutting when average quality <15
   - Discard reads shorter than 36bp
 - RNA trimmed QC using FastQC
+- DNA assembly using MegaHit
+- DNA assembly QC using QUAST
