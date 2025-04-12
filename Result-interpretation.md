@@ -35,7 +35,6 @@ Per Sequence GC Content:
 Per Base Sequence Quality:
 - The quality scores are not good because they drop significantly in the 3'end.
 
-
 Per Sequence Quality Scores:
 - Most sequences have a high mean quality score of 37 (above Q30), so the dataset is of good quality.
 
@@ -92,6 +91,13 @@ Per Sequence GC Content:
 
 # QC of DNA Assembly
 
+## 1st Try
+
+Parameters:
+
+* k-list 79,89,99
+* kmin-1pass
+
 What’s good:
 
 1. No Ns: A clean assembly with no undetermined bases.
@@ -107,3 +113,70 @@ What’s not ideal:
 2. Very high number of contigs: 74k+ is on the high end, indicating short read lengths or a complex/metagenomic sample, or perhaps insufficient filtering.
 
 3. L50 of 11,904: It takes nearly 12,000 contigs to cover half the genome. For a high-quality assembly, you'd want this number much lower.
+
+## 2nd Try
+
+Parameters:
+
+* k-list 59,69,89,109
+* min-contig-len 1000
+* kmin-1pass
+
+Comparison to the previous try out:
+
+### 📈 Comparative Summary (Now with Parameters in Mind):
+
+| Metric                    | Previous (`k=79,89,99`) | New (`k=59,69,89,109`) | Comment                          |
+|--------------------------|--------------------------|--------------------------|----------------------------------|
+| Largest contig           | 147,726 bp               | **227,776 bp**           | ✅ Stronger with larger k        |
+| N50                      | 1,505 bp                 | **2,526 bp**             | ✅ More contig continuity        |
+| Total length             | 93.8 Mbp                 | **158.0 Mbp**            | ✅ More sequence captured        |
+| # Contigs (≥1kb)         | 22,216                   | **68,154**               | ✅ Due to `--min-contig-len`     |
+| GC content               | 48.08%                   | 48.44%                   | ~ Consistent                     |
+| # N’s per 100 kbp        | 0.00                     | 0.00                     | ✅ No ambiguous bases            |
+
+# QC of DNA Binning
+
+## 1st Try
+
+### Summary of Bin Quality:
+
+1. High-Quality Bins:
+
+- **`bin_.8`**: 100% completeness, 0% contamination, low strain heterogeneity → **high-quality bin**
+
+- **`bin_.7`**: 98.59% completeness, 1.32% contamination → **good bin**
+
+2. Low-Quality Bins:
+
+- **`bin_.12`**: 0% completeness, 0% contamination → **problematic bin** (possibly empty or incorrect)
+
+- **`bin_.16`**: 88.06% completeness, 22.13% contamination, 50% strain heterogeneity → **poor bin** (high contamination or mixed strains)
+
+3. Bins with High Contamination:
+
+- **`bin_.3`**: 86.41% completeness, 94.32% contamination → **low-quality bin** (high contamination)
+
+- **`bin_.13`**: 58.38% completeness, 7.93% contamination, 60% strain heterogeneity → **low-quality bin** (high heterogeneity and contamination)
+
+---
+
+### Conclusion:
+
+1. High-Quality Bins**: 
+
+  - `bin_.8` and `bin_.7` are reliable bins with good completeness and low contamination.
+  
+2. Problematic Bins**: 
+
+  - `bin_.12` and `bin_.3` have significant issues, including zero completeness or high contamination. These bins should be reviewed for possible re-binning or filtering.
+
+3. Bins with High Contamination and Heterogeneity**: 
+
+  - `bin_.16` and `bin_.13` should be treated with caution due to their high contamination or mixed strains, affecting the bin’s quality and accuracy.
+
+
+## 2nd Try
+
+
+
