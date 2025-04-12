@@ -256,4 +256,5 @@ Comparison to the previous try out:
 * Assembly 2 (longer k-mers, longer min contig length) produces high-quality bins as well but with slightly higher contamination and more diverse species, which may lead to more variation in bin quality. The diversity of species in the second assembly may explain why the bins have more contamination compared to the first assembly.
 
 > k-list 59,69,89,109
+
 > min-contig-len 1000
