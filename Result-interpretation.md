@@ -175,8 +175,85 @@ Comparison to the previous try out:
 
   - `bin_.16` and `bin_.13` should be treated with caution due to their high contamination or mixed strains, affecting the bin’s quality and accuracy.
 
+### High quality bins species:
+
+1. bin_.8: 100% completeness, 0% contamination, low strain heterogeneity.
+
+> Species: k__Bacteria (UID203)
+
+2. bin_.7: 98.59% completeness, 1.32% contamination.
+
+> Species: k__Bacteria (UID203)
+
+3. bin_.6: 100% completeness, 0% contamination, low strain heterogeneity.
+
+> Species: k__Bacteria (UID203)
 
 ## 2nd Try
 
+### Summary of Bin Quality:
 
+1. **High-Quality Bins:**
 
+- **`bin_.2`**: 97.63% completeness, 0% contamination, 0% strain heterogeneity → **high-quality bin**
+  
+- **`bin_.10`**: 95.41% completeness, 1.77% contamination, 0% strain heterogeneity → **high-quality bin**
+  
+- **`bin_.4`**: 91.35% completeness, 1.71% contamination, 0% strain heterogeneity → **high-quality bin**
+
+2. **Low-Quality Bins:**
+
+- **`bin_.29`**: 91.67% completeness, 120.40% contamination, 49.17% strain heterogeneity → **problematic bin** (high contamination and strain heterogeneity)
+  
+- **`bin_.24`**: 78.39% completeness, 37.23% contamination, 22.79% strain heterogeneity → **low-quality bin** (high contamination and strain heterogeneity)
+
+- **`bin_.25`**: 50.39% completeness, 6.77% contamination, 63.41% strain heterogeneity → **poor bin** (high contamination and high heterogeneity)
+
+3. **Bins with High Contamination:**
+
+- **`bin_.3`**: 74.14% completeness, 28.43% contamination, 83.64% strain heterogeneity → **low-quality bin** (high contamination and strain heterogeneity)
+
+- **`bin_.19`**: 73.68% completeness, 27.91% contamination, 97.14% strain heterogeneity → **low-quality bin** (high contamination and strain heterogeneity)
+
+- **`bin_.7`**: 40.67% completeness, 0% contamination, 0% strain heterogeneity → **problematic bin** (likely incomplete bin with low completeness)
+
+---
+
+### Conclusion:
+
+1. **High-Quality Bins**:
+  
+  - **`bin_.2`, `bin_.10`, and `bin_.4`** are reliable bins with high completeness and low contamination, making them suitable for downstream analysis.
+
+2. **Problematic Bins**:
+
+  - **`bin_.29`, `bin_.24`, and `bin_.25`** show significant contamination and strain heterogeneity. These bins may need further review or exclusion to avoid inaccurate analysis.
+
+3. **Bins with High Contamination and Heterogeneity**:
+
+  - **`bin_.3`, `bin_.19`, and `bin_.7`** show high contamination or strain heterogeneity, suggesting they are unreliable. These bins should be handled with caution and might need re-binning or removal from the dataset.
+
+### High quality bins species:
+
+1. bin_.2: 97.63% completeness, 0% contamination, 0% strain heterogeneity.
+
+> Species: k__Bacteria (UID2565)
+
+2. bin_.10: 95.41% completeness, 1.77% contamination, 0% strain heterogeneity.
+
+> Species: c__Gammaproteobacteria (UID4274)
+
+3. bin_.4: 91.35% completeness, 1.71% contamination, 0% strain heterogeneity.
+
+> Species: k__Bacteria (UID3187)
+
+### Conclusion:
+
+* Assembly 1 (shorter k-mers, shorter min contig length) tends to produce higher-quality bins with higher completeness and low contamination, though it seems focused on a narrower group of species (k__Bacteria (UID203)).
+
+> k-list 79,89,99
+
+* Assembly 2 (longer k-mers, longer min contig length) produces high-quality bins as well but with slightly higher contamination and more diverse species, which may lead to more variation in bin quality. The diversity of species in the second assembly may explain why the bins have more contamination compared to the first assembly.
+
+> k-list 59,69,89,109
+> min-contig-len 1000
