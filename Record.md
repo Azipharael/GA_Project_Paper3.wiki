@@ -16,3 +16,4 @@ Steps done:
 - Second DNA binning using the different assembly
 - DNA binning QC using CheckM
 - Second DNA binning QC 
+- Phylogenetic placement of bins of the 2nd binning
