@@ -16,4 +16,6 @@ Steps done:
 - Second DNA binning using the different assembly
 - DNA binning QC using CheckM
 - Second DNA binning QC 
-- Phylogenetic placement of bins of the 2nd binning
+- Third DNA binning using mapping in a BAM file 
+- Phylogenetic placement of bins of the 3rd binning
+- Annotation of bins using prokka
