@@ -279,76 +279,104 @@ Prokka provides a starting point for functional gene identification. Although th
 
 ### bin_.1436
 
-> organism: Genus species strain
 > contigs: 207
+
 > bases: 3553550
+
 > CDS: 2788
+
 > rRNA: 1
+
 > tRNA: 47
+
 > tmRNA: 1
 
 ### bin_.1462
 
-> organism: Genus species strain
-> > contigs: 134
+> contigs: 134
+
 > bases: 1582191
+
 > CDS: 1545
+
 > rRNA: 1
+
 > tRNA: 27
+
 > tmRNA: 1
 
 ### bin_.1603
 
-> organism: Genus species strain
 > contigs: 211
+
 > bases: 2602640
+
 > CDS: 2571
+
 > rRNA: 2
+
 > tRNA: 45
+
 > tmRNA: 1
 
 ### bin_.1825
 
-> organism: Genus species strain
 > contigs: 46
+
 > bases: 2533019
+
 > CDS: 2468
+
 > rRNA: 2
+
 > tRNA: 40
+
 > tmRNA: 1
 
 ### bin_.1957
 
-> organism: Genus species strain
 > contigs: 257
+
 > bases: 2147394
+
 > CDS: 1919
+
 > tRNA: 25
 
 ### bin_.1969
 
-> organism: Genus species strain
 > contigs: 287
+
 > bases: 1717582
+
 > CDS: 1604
+
 > tRNA: 25
+
 > tmRNA: 1
 
 ### bin_.2320
 
-> organism: Genus species strain
 > contigs: 250
+
 > bases: 2680036
+
 > CDS: 2475
+
 > tRNA: 37
+
 > tmRNA: 1
 
 ### bin_.3110
 
-> organism: Genus species strain
 > contigs: 25
+
 > bases: 1478076
+
 > CDS: 1349
+
 > rRNA: 1
+
 > tRNA: 30
+
 > tmRNA: 1
