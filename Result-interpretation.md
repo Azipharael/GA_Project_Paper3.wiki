@@ -245,7 +245,7 @@ Comparison to the previous try out:
 
 > min-contig-len 1000
 
-* Assembly 3 (filtered contigs ≥ 2500 bp, MetaBAT with stringent parameters) yields high-quality bins with strong completeness and low contamination. Mapping reads to the assembly and using a BAM file for depth estimation improved bin accuracy by providing coverage-based resolution of contigs, enhancing the separation of genomes in complex communities.
+* But in comparison with the previous try, Assembly 2 (filtered contigs ≥ 2500 bp, MetaBAT with stringent parameters) yields higher-quality bins with strong completeness and low contamination when mapping reads to the assembly and using a BAM file for depth estimation thereby improving bin accuracy by providing coverage-based resolution of contigs, enhancing the separation of genomes in complex communities.
 
 > minContig 2500
 
@@ -258,5 +258,8 @@ Comparison to the previous try out:
 > minS 60
 
 > t 4
+
+# Annotation of metagenomes (bins) using Prokka
+
 
 
