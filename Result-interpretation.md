@@ -141,37 +141,11 @@ Comparison to the previous try out:
 
 ### Summary of Bin Quality:
 
-1. High-Quality Bins:
-
-- **`bin_.8`**: 100% completeness, 0% contamination, low strain heterogeneity → **high-quality bin**
-
-- **`bin_.7`**: 98.59% completeness, 1.32% contamination → **good bin**
-
-2. Low-Quality Bins:
-
-- **`bin_.12`**: 0% completeness, 0% contamination → **problematic bin** (possibly empty or incorrect)
-
-- **`bin_.16`**: 88.06% completeness, 22.13% contamination, 50% strain heterogeneity → **poor bin** (high contamination or mixed strains)
-
-3. Bins with High Contamination:
-
-- **`bin_.3`**: 86.41% completeness, 94.32% contamination → **low-quality bin** (high contamination)
-
-- **`bin_.13`**: 58.38% completeness, 7.93% contamination, 60% strain heterogeneity → **low-quality bin** (high heterogeneity and contamination)
-
----
-
-### Conclusion:
-
 1. High-Quality Bins**: 
 
   - `bin_.8` and `bin_.7` are reliable bins with good completeness and low contamination.
-  
-2. Problematic Bins**: 
 
-  - `bin_.12` and `bin_.3` have significant issues, including zero completeness or high contamination. These bins should be reviewed for possible re-binning or filtering.
-
-3. Bins with High Contamination and Heterogeneity**: 
+2. Bins with High Contamination and Heterogeneity**: 
 
   - `bin_.16` and `bin_.13` should be treated with caution due to their high contamination or mixed strains, affecting the bin’s quality and accuracy.
 
@@ -193,43 +167,11 @@ Comparison to the previous try out:
 
 ### Summary of Bin Quality:
 
-1. **High-Quality Bins:**
-
-- **`bin_.2`**: 97.63% completeness, 0% contamination, 0% strain heterogeneity → **high-quality bin**
-  
-- **`bin_.10`**: 95.41% completeness, 1.77% contamination, 0% strain heterogeneity → **high-quality bin**
-  
-- **`bin_.4`**: 91.35% completeness, 1.71% contamination, 0% strain heterogeneity → **high-quality bin**
-
-2. **Low-Quality Bins:**
-
-- **`bin_.29`**: 91.67% completeness, 120.40% contamination, 49.17% strain heterogeneity → **problematic bin** (high contamination and strain heterogeneity)
-  
-- **`bin_.24`**: 78.39% completeness, 37.23% contamination, 22.79% strain heterogeneity → **low-quality bin** (high contamination and strain heterogeneity)
-
-- **`bin_.25`**: 50.39% completeness, 6.77% contamination, 63.41% strain heterogeneity → **poor bin** (high contamination and high heterogeneity)
-
-3. **Bins with High Contamination:**
-
-- **`bin_.3`**: 74.14% completeness, 28.43% contamination, 83.64% strain heterogeneity → **low-quality bin** (high contamination and strain heterogeneity)
-
-- **`bin_.19`**: 73.68% completeness, 27.91% contamination, 97.14% strain heterogeneity → **low-quality bin** (high contamination and strain heterogeneity)
-
-- **`bin_.7`**: 40.67% completeness, 0% contamination, 0% strain heterogeneity → **problematic bin** (likely incomplete bin with low completeness)
-
----
-
-### Conclusion:
-
 1. **High-Quality Bins**:
   
   - **`bin_.2`, `bin_.10`, and `bin_.4`** are reliable bins with high completeness and low contamination, making them suitable for downstream analysis.
 
-2. **Problematic Bins**:
-
-  - **`bin_.29`, `bin_.24`, and `bin_.25`** show significant contamination and strain heterogeneity. These bins may need further review or exclusion to avoid inaccurate analysis.
-
-3. **Bins with High Contamination and Heterogeneity**:
+2. **Bins with High Contamination and Heterogeneity**:
 
   - **`bin_.3`, `bin_.19`, and `bin_.7`** show high contamination or strain heterogeneity, suggesting they are unreliable. These bins should be handled with caution and might need re-binning or removal from the dataset.
 
@@ -247,6 +189,50 @@ Comparison to the previous try out:
 
 > Species: k__Bacteria (UID3187)
 
+## 3rd Try
+
+1. **High-Quality Bins**:
+  
+  - **`bin_.1436`, `bin_.1462`, `bin_.1603`, `bin_.1825`, `bin_.1957`, `bin_.1969`, `bin_.2320`, and `bin_.3110`** are reliable bins with high completeness and low contamination, making them suitable for downstream analysis.
+
+2. **Bins with High Contamination and Heterogeneity**:
+
+  - **`bin_.1941`, `bin_.2575`, and `bin_.1184`** show high contamination or strain heterogeneity, suggesting they are unreliable. These bins should be handled with caution and might need re-binning or removal from the dataset.
+
+### High quality bins species:
+
+1. bin_.1436: 97.63% completeness, 0% contamination, 0% strain heterogeneity.
+
+> Species: k__Bacteria (UID2565)
+
+2. bin_.1462: 86.32% completeness, 1.50% contamination, 33.33% strain heterogeneity.
+
+> Species: k__Bacteria (UID1453)
+
+3. bin_.1603: 98.72% completeness, 3.07% contamination, 20.00% strain heterogeneity.
+
+> Species: k__Bacteria (UID1453)
+
+4. bin_.1825: 98.48% completeness, 1.15% contamination, 0.00% strain heterogeneity.
+
+> Species: c__Gammaproteobacteria (UID4274)
+
+5. bin_.1957: 80.72% completeness, 0.00% contamination, 0.00% strain heterogeneity.
+
+> Species: k__Bacteria (UID3187)
+
+6. bin_.1969: 81.07% completeness, 3.42% contamination, 0.00% strain heterogeneity.
+
+> Species: k__Bacteria (UID3187)
+
+7. bin_.2320: 90.50% completeness, 2.56% contamination, 0.00% strain heterogeneity.
+
+> Species: k__Bacteria (UID3187)
+
+8. bin_.3110: 80.22% completeness, 0.00% contamination, 0.00% strain heterogeneity.
+
+> Species: k__Bacteria (UID2495)
+
 ### Conclusion:
 
 * Assembly 1 (shorter k-mers, shorter min contig length) tends to produce higher-quality bins with higher completeness and low contamination, though it seems focused on a narrower group of species (k__Bacteria (UID203)).
@@ -258,3 +244,19 @@ Comparison to the previous try out:
 > k-list 59,69,89,109
 
 > min-contig-len 1000
+
+* Assembly 3 (filtered contigs ≥ 2500 bp, MetaBAT with stringent parameters) yields high-quality bins with strong completeness and low contamination. Mapping reads to the assembly and using a BAM file for depth estimation improved bin accuracy by providing coverage-based resolution of contigs, enhancing the separation of genomes in complex communities.
+
+> minContig 2500
+
+> minCV 0.5
+
+> minCls 200
+
+> maxP 92
+
+> minS 60
+
+> t 4
+
+
