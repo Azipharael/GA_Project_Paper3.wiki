@@ -380,3 +380,16 @@ Prokka provides a starting point for functional gene identification. Although th
 > tRNA: 30
 
 > tmRNA: 1
+
+# GTDB-Tk phylogenetic placement
+
+| **Bin**       | **Domain** | **Phylum**          | **Class**               | **Order**             | **Family**          | **Genus**         | **Species**            |
+|---------------|------------|----------------------|-------------------------|-----------------------|---------------------|-------------------|------------------------|
+| bin_.1436     | Bacteria   | Planctomycetota     | Planctomycetia          | Pirellulales          | UBA1268             | QWPN01            | N/A                    |
+| bin_.1462     | Bacteria   | Actinomycetota      | Acidimicrobiia          | Acidimicrobiales      | UBA8592             | UBA8592           | N/A                    |
+| bin_.1603     | Bacteria   | Actinomycetota      | Acidimicrobiia          | Acidimicrobiales      | Ilumatobacteraceae  | Ilumatobacter     | N/A                    |
+| bin_.1825     | Bacteria   | Pseudomonadota      | Gammaproteobacteria     | Chromatiales          | Sedimenticolaceae   | VMDJ01            | N/A                    |
+| bin_.1957     | Bacteria   | Marinisomatota      | UBA8477                 | UBA8477               | JABMPR01            | JABMPR01          | N/A                    |
+| bin_.1969     | Bacteria   | Nitrospinota        | Nitrospinia             | Nitrospinales         | VA-1                | LS-NOB            | LS-NOB sp009873635     |
+| bin_.2320     | Bacteria   | Nitrospinota        | Nitrospinia             | Nitrospinales         | VA-1                | Nitrohelix        | N/A                    |
+| bin_.3110     | Bacteria   | Marinisomatota      | Marinisomatia           | Marinisomatales       | TCS55               | UBA2126           | N/A                    |
