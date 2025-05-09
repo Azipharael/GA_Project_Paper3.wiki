@@ -393,3 +393,7 @@ Prokka provides a starting point for functional gene identification. Although th
 | bin_.1969     | Bacteria   | Nitrospinota        | Nitrospinia             | Nitrospinales         | VA-1                | LS-NOB            | LS-NOB sp009873635     |
 | bin_.2320     | Bacteria   | Nitrospinota        | Nitrospinia             | Nitrospinales         | VA-1                | Nitrohelix        | N/A                    |
 | bin_.3110     | Bacteria   | Marinisomatota      | Marinisomatia           | Marinisomatales       | TCS55               | UBA2126           | N/A                    |
+
+# Result Interpretation
+
+...
