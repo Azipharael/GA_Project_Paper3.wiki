@@ -394,6 +394,10 @@ Prokka provides a starting point for functional gene identification. Although th
 | bin_.2320     | Bacteria   | Nitrospinota        | Nitrospinia             | Nitrospinales         | VA-1                | Nitrohelix        | N/A                    |
 | bin_.3110     | Bacteria   | Marinisomatota      | Marinisomatia           | Marinisomatales       | TCS55               | UBA2126           | N/A                    |
 
+# Gene expression levels for different bins (metagenomes)
+
+
+
 # Result Interpretation
 
 DNA Assembly and Binning:
