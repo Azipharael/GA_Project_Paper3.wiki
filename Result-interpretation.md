@@ -203,15 +203,21 @@ Comparison to the previous try out:
 
 1. bin_.1436: 97.63% completeness, 0% contamination, 0% strain heterogeneity.
 
-> Species: k__Bacteria (UID2565)
+> Species: k__Bacteria (UID2565) - Taxonomic ID: Planctomycetaceae
+
+https://www.sciencedirect.com/science/article/pii/S2950117224000189
 
 2. bin_.1462: 86.32% completeness, 1.50% contamination, 33.33% strain heterogeneity.
 
-> Species: k__Bacteria (UID1453)
+> Species: k__Bacteria (UID1453) - Taxonomic ID: Actinobacteria
+
+https://www.sciencedirect.com/science/article/pii/S2950117224000189
 
 3. bin_.1603: 98.72% completeness, 3.07% contamination, 20.00% strain heterogeneity.
 
-> Species: k__Bacteria (UID1453)
+> Species: k__Bacteria (UID1453) - Taxonomic ID: Actinobacteria
+
+https://www.sciencedirect.com/science/article/pii/S2950117224000189
 
 4. bin_.1825: 98.48% completeness, 1.15% contamination, 0.00% strain heterogeneity.
 
@@ -219,19 +225,33 @@ Comparison to the previous try out:
 
 5. bin_.1957: 80.72% completeness, 0.00% contamination, 0.00% strain heterogeneity.
 
-> Species: k__Bacteria (UID3187)
+> Species: k__Bacteria (UID3187) - Putative Taxonomy: Calditerrivibrio sp. (1) / Nitrospira sp (1) /
+Pseudomonadota bacterium (2)
+
+(1) https://www.biorxiv.org/content/10.1101/2022.03.21.485241v1.full.pdf
+(2) https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_014382245.1/
 
 6. bin_.1969: 81.07% completeness, 3.42% contamination, 0.00% strain heterogeneity.
 
-> Species: k__Bacteria (UID3187)
+> Species: k__Bacteria (UID3187) - Putative Taxonomy: Calditerrivibrio sp. (1) / Nitrospira sp (1) /
+Pseudomonadota bacterium (2)
+
+(1) https://www.biorxiv.org/content/10.1101/2022.03.21.485241v1.full.pdf
+(2) https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_014382245.1/
 
 7. bin_.2320: 90.50% completeness, 2.56% contamination, 0.00% strain heterogeneity.
 
-> Species: k__Bacteria (UID3187)
+> Species: k__Bacteria (UID3187) - Putative Taxonomy: Calditerrivibrio sp. (1) / Nitrospira sp (1) /
+Pseudomonadota bacterium (2)
+
+(1) https://www.biorxiv.org/content/10.1101/2022.03.21.485241v1.full.pdf
+(2) https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_014382245.1/
 
 8. bin_.3110: 80.22% completeness, 0.00% contamination, 0.00% strain heterogeneity.
 
-> Species: k__Bacteria (UID2495)
+> Species: k__Bacteria (UID2495) - Taxonomic ID: Fidelibacterota bacterium
+
+https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_014381725.1/
 
 ### Conclusion:
 
