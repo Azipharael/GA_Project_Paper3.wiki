@@ -19,4 +19,5 @@ Steps done:
 - Third DNA binning using mapping in a BAM file 
 - Phylogenetic placement of bins of the 3rd binning using GTDB-Tk
 - Annotation of bins using prokka
-- Alignemnt using BWA
+- Alignment of bins to the RNA reads using BWA
+- Read coverage determination using HTSeq
