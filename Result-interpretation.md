@@ -416,7 +416,7 @@ Prokka provides a starting point for functional gene identification. Although th
 
 # Gene expression levels for different bins (metagenomes)
 
-
+![Log-Transformed Gene Coverage across Different Metagenomes](https://github.com/user-attachments/assets/03136c6f-0fda-433e-9bf4-de2c75a54152)
 
 # Result Interpretation
 
