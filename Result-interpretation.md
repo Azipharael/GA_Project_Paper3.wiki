@@ -1,5 +1,9 @@
 # QC of DNA and RNA
 
+Quality control (QC) ensures the integrity and usability of sequencing data before downstream analysis. High base quality (Q > 30) across reads suggests a low error probability, crucial for reliable assembly and annotation.
+
+RNA QC evaluates the readiness of transcriptomic data for downstream analyses like differential expression and assembly. Unlike DNA, RNA reads are often more variable, particularly at the 3' end due to fragmentation and library preparation biases.
+
 **DNA trimmed QC**
 > SRR4342133_1.paired.trimmed.fastq.gz / SRR4342133_2.paired.trimmed.fastq.gz
 
@@ -29,6 +33,8 @@ Per Base Sequence Content:
 Per Sequence GC Content:
 - A normal GC distribution follows the expected pattern for the species or sample type. While better than the other sequence, because the GC content is skewed, there could be contamination or unexpected sequence composition.
 
+Overall, the DNA sequences are of high quality, suitable for reliable genome assembly. The even base content and strong GC distribution reflect accurate sequencing, although slight GC skewing should be monitored for contamination.
+
 **RNA untrimmed QC**
 > SRR4342137.1_fastqc / SRR4342137.2_fastqc
 
@@ -57,6 +63,8 @@ Per Base Sequence Content:
 
 Per Sequence GC Content:
 - A normal GC distribution follows the expected pattern for the species or sample type. Here it is almost perfect but there is still an overrepresentation of the GC content which means there could be contamination or unexpected sequence composition.
+
+While RNA data shows 3' end degradation, trimming and filtering steps are expected to resolve this. The base content fluctuations and slight GC overrepresentation should be monitored during the trimming process.
 
 **RNA trimmed QC**
 > SRR4342137.1_fastqc / SRR4342137.2_fastqc
@@ -89,7 +97,11 @@ Per Base Sequence Content:
 Per Sequence GC Content:
 - A normal GC distribution follows the expected pattern for the species or sample type. Here it is good enough.
 
+Post-trimming improvements suggest the data is now suitable for transcriptome assembly or alignment-based analyses, with reduced biases and contamination risks.
+
 # QC of DNA Assembly
+
+Genome assembly metrics like N50, L50, and contig length are critical indicators of assembly completeness and fragmentation. High N50 and low L50 values signify better contiguity and less fragmentation.
 
 ## 1st Try
 
@@ -134,6 +146,23 @@ Comparison to the previous try out:
 | # Contigs (≥1kb)         | 22,216                   | **68,154**               | ✅ Due to `--min-contig-len`     |
 | GC content               | 48.08%                   | 48.44%                   | ~ Consistent                     |
 | # N’s per 100 kbp        | 0.00                     | 0.00                     | ✅ No ambiguous bases            |
+
+# DNA Binning using MetaBat
+
+### **Comparison of MetaBAT2 Scripts**
+
+| Feature                  | Script 1 (Basic Binning)                     | Script 2 (Filtered Binning)                | Script 3 (Full Pipeline)                   |
+|--------------------------|---------------------------------------------|-------------------------------------------|-------------------------------------------|
+| **Purpose**              | Binning without depth info                  | Binning with contig length filtering      | Full pipeline (mapping + depth-aware)     |
+| **Input**                | Raw assembly (`final.contigs.fa`)           | Filtered contigs (≥2500 bp)               | Filtered contigs + mapped reads           |
+| **Output Directory**     | `metabat_bins_2/`                           | `metabat_bins_3/`                         | `metabat_bins_with_mapping/`              |
+| **Runtime (SBATCH -t)**  | 30 minutes                                  | 30 minutes                                | 2 hours                                   |
+| **Key Modules**          | `MetaBat/2.12.1`                            | `MetaBat/2.12.1`                          | `bwa`, `samtools`, `MetaBat/2.12.1`       |
+| **Contig Filtering**     | ❌ No                                       | ✅ `awk` (≥2500 bp)                       | ✅ `awk` (≥2500 bp)                       |
+| **Depth File**           | ❌ No                                       | ❌ No                                     | ✅ `jgi_summarize_bam_contig_depths`      |
+| **Read Mapping**         | ❌ No                                       | ❌ No                                     | ✅ BWA + samtools                         |
+| **MetaBAT2 Parameters**  | Default                                     | `--minContig 2500`                        | `--minContig 2500`, `--minCV 0.5`, etc.   |
+| **Use Case**             | Quick test                                  | Improved bins (no coverage)               | High-quality bins (coverage-aware)        |
 
 # QC of DNA Binning
 
@@ -281,127 +310,13 @@ https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_014381725.1/
 
 # Annotation of metagenomes (bins) using Prokka
 
-## Relevant Prokka Output & Its Connection to the Paper:
+Prokka facilitates rapid annotation of bacterial genomes, identifying coding sequences (CDS), tRNAs, rRNAs, and functional gene annotations. This is crucial for understanding the metabolic capacity and ecological roles of the reconstructed genomes.
 
-### Genome size & number of contigs:
-Indicates assembly quality and bin completeness—important for ensuring reliable downstream metabolic reconstruction. The paper similarly uses CheckM and genome metrics to focus on near-complete MAGs.
-
-### Number of CDS:
-Gives an estimate of functional coding potential. The paper reconstructs metabolism (e.g., aerobic/anaerobic respiration, carbon utilization) based on CDS content, often focusing on genes like cytochrome c oxidases, CAZymes, and nitrogen cycle enzymes.
-
-### Presence of rRNA and tRNAs:
-Suggests genome completeness and biological relevance—important for confident phylogenetic placement and inferring translation capability. The paper includes ribosomal protein trees and 16S-based classification.
-
-### Annotation baseline:
-Prokka provides a starting point for functional gene identification. Although the paper uses more specialized databases (e.g., CAZy, SFam, RAST-like tools), Prokka’s CDS predictions are a preliminary map to detect such features.
-
-## Bin values:
-
-### bin_.1436
-
-> contigs: 207
-
-> bases: 3553550
-
-> CDS: 2788
-
-> rRNA: 1
-
-> tRNA: 47
-
-> tmRNA: 1
-
-### bin_.1462
-
-> contigs: 134
-
-> bases: 1582191
-
-> CDS: 1545
-
-> rRNA: 1
-
-> tRNA: 27
-
-> tmRNA: 1
-
-### bin_.1603
-
-> contigs: 211
-
-> bases: 2602640
-
-> CDS: 2571
-
-> rRNA: 2
-
-> tRNA: 45
-
-> tmRNA: 1
-
-### bin_.1825
-
-> contigs: 46
-
-> bases: 2533019
-
-> CDS: 2468
-
-> rRNA: 2
-
-> tRNA: 40
-
-> tmRNA: 1
-
-### bin_.1957
-
-> contigs: 257
-
-> bases: 2147394
-
-> CDS: 1919
-
-> tRNA: 25
-
-### bin_.1969
-
-> contigs: 287
-
-> bases: 1717582
-
-> CDS: 1604
-
-> tRNA: 25
-
-> tmRNA: 1
-
-### bin_.2320
-
-> contigs: 250
-
-> bases: 2680036
-
-> CDS: 2475
-
-> tRNA: 37
-
-> tmRNA: 1
-
-### bin_.3110
-
-> contigs: 25
-
-> bases: 1478076
-
-> CDS: 1349
-
-> rRNA: 1
-
-> tRNA: 30
-
-> tmRNA: 1
+The annotation results underscore the ecological diversity and potential metabolic specialization of the recovered bins. ARGs and mobile elements hint at adaptability and gene flow within microbial communities, which could be explored further with metatranscriptomics or co-occurrence analysis.
 
 # GTDB-Tk phylogenetic placement
+
+GTDB-Tk enables the taxonomic classification of metagenome-assembled genomes (MAGs) using up-to-date phylogenetic trees and reference genomes, supporting evolutionary and ecological insights.
 
 | **Bin**       | **Domain** | **Phylum**          | **Class**               | **Order**             | **Family**          | **Genus**         | **Species**            |
 |---------------|------------|----------------------|-------------------------|-----------------------|---------------------|-------------------|------------------------|
@@ -414,7 +329,11 @@ Prokka provides a starting point for functional gene identification. Although th
 | bin_.2320     | Bacteria   | Nitrospinota        | Nitrospinia             | Nitrospinales         | VA-1                | Nitrohelix        | N/A                    |
 | bin_.3110     | Bacteria   | Marinisomatota      | Marinisomatia           | Marinisomatales       | TCS55               | UBA2126           | N/A                    |
 
+The GTDB-Tk analysis reveals evolutionary relationships and potential ecological niches of the assembled genomes. The identification of novel lineages is significant, warranting further investigation into their functional roles in the environment.
+
 # Gene expression levels for different bins (metagenomes)
+
+To assess the transcriptional activity of different bins (MAGs) based on coverage.
 
 ![iamge](https://github.com/user-attachments/assets/61188622-8419-4026-90de-abc58ecd4de4)
 
@@ -450,11 +369,3 @@ In the Dead Zone paper, adaptation to low oxygen is a crucial factor. Groups lik
 
 For your bins, it would be insightful to check for genes related to oxygen tolerance, alternative electron acceptors (like nitrate or sulfate), and carbon metabolism pathways.
 
-Next Steps:
-Functional Annotation Comparison: It would be good to compare the genes identified in your Prokka annotations (e.g., cytochrome c oxidase, nitrate reductase, CAZymes) with the ones highlighted in the paper. This would reveal if your bins participate in similar metabolic activities in hypoxic environments.
-
-Expression Analysis (if available): If you have transcriptomic data for these bins, it would allow you to see if the genes expressed under hypoxic conditions match the metabolic pathways described in the Dead Zone study.
-
-Metabolic Pathway Mapping: You could use KEGG Mapper or a similar tool to visualize the metabolic pathways of your high-quality bins to see if they align with the ones found in the study (e.g., TCA cycle, glycolysis, sulfur reduction).
-
-Comparative Analysis: For the high-quality bins like bin_.1436, bin_.1462, bin_.1603, and bin_.1825, you can perform a BLAST search against the Dead Zone paper's recovered genomes to identify potential overlap or novel findings.
