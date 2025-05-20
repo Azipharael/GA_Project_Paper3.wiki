@@ -5,7 +5,14 @@ Quality control (QC) ensures the integrity and usability of sequencing data befo
 RNA QC evaluates the readiness of transcriptomic data for downstream analyses like differential expression and assembly. Unlike DNA, RNA reads are often more variable, particularly at the 3' end due to fragmentation and library preparation biases.
 
 **DNA trimmed QC**
-> SRR4342133_1.paired.trimmed.fastq.gz / SRR4342133_2.paired.trimmed.fastq.gz
+
+![SRR4342133_1 paired trimmed_fastqc](https://github.com/user-attachments/assets/4022fc70-9eaa-42d5-b7dd-c0b12ca6a8f2)
+
+> SRR4342133_1.paired.trimmed.fastq.gz 
+
+![SRR4342133_2 paired trimmed_fastqc](https://github.com/user-attachments/assets/5ab9c071-1f8b-405a-9965-0db6e6cf1573)
+
+> SRR4342133_2.paired.trimmed.fastq.gz
 
 Per Base Sequence Quality:
 - The quality scores across all bases appear good because they are mostly above Q30 (green zone).
@@ -19,7 +26,15 @@ Per Base Sequence Content:
 Per Sequence GC Content:
 - A normal GC distribution follows the expected pattern for the species or sample type. Because the GC content is skewed, there could be contamination or unexpected sequence composition.
 
-> SRR4342129_1.paired.trimmed.fastq.gz / SRR4342129_2.paired.trimmed.fastq.gz
+---------------------
+
+![SRR4342129_1 paired trimmed_fastqc](https://github.com/user-attachments/assets/705a1a73-8c99-4860-9cb2-0101730ed894)
+
+> SRR4342129_1.paired.trimmed.fastq.gz
+
+![SRR4342129_2 paired trimmed_fastqc](https://github.com/user-attachments/assets/e82dd705-97b3-4afa-b5a7-2da0f560078b)
+
+> SRR4342129_2.paired.trimmed.fastq.gz
 
 Per Base Sequence Quality:
 - The quality scores across all bases appear good because they are mostly above Q30 (green zone).
@@ -36,7 +51,14 @@ Per Sequence GC Content:
 Overall, the DNA sequences are of high quality, suitable for reliable genome assembly. The even base content and strong GC distribution reflect accurate sequencing, although slight GC skewing should be monitored for contamination.
 
 **RNA untrimmed QC**
-> SRR4342137.1_fastqc / SRR4342137.2_fastqc
+
+![SRR4342137 1_fastqc](https://github.com/user-attachments/assets/9cfa9975-f81b-4e1b-8dea-8143c243e3ed)
+
+> SRR4342137.1_fastqc
+
+![SRR4342137 2_fastqc](https://github.com/user-attachments/assets/ecf337f5-774d-47b4-acda-0e9a9f03d1f1)
+
+> SRR4342137.2_fastqc
 
 Per Base Sequence Quality:
 - The quality scores are not good because they drop significantly in the 3'end.
@@ -50,7 +72,17 @@ Per Base Sequence Content:
 Per Sequence GC Content:
 - A normal GC distribution follows the expected pattern for the species or sample type. Here it is almost perfect but there is still an overrepresentation of the GC content which means there could be contamination or unexpected sequence composition.
 
+---------------------
+
 > SRR4342139.1_fastqc / SRR4342139.2_fastqc
+
+![SRR4342139 1_fastqc](https://github.com/user-attachments/assets/28498446-1246-4d31-8547-ab631ef38f7a)
+
+> SRR4342139.1_fastqc
+
+![SRR4342139 2_fastqc](https://github.com/user-attachments/assets/da77fac5-214e-456c-86ce-82c00e0a913c)
+
+> SRR4342139.2_fastqc
 
 Per Base Sequence Quality:
 - The quality scores are not good because they drop significantly in the 3'end.
@@ -67,7 +99,14 @@ Per Sequence GC Content:
 While RNA data shows 3' end degradation, trimming and filtering steps are expected to resolve this. The base content fluctuations and slight GC overrepresentation should be monitored during the trimming process.
 
 **RNA trimmed QC**
-> SRR4342137.1_fastqc / SRR4342137.2_fastqc
+
+![SRR4342137_1_trimmed_fastqc](https://github.com/user-attachments/assets/b61a5e67-23fd-478a-96e9-ba41b2902a1f)
+
+> SRR4342137.1_fastqc
+
+![SRR4342137_2_trimmed_fastqc](https://github.com/user-attachments/assets/74622bb8-1ef7-4344-9ec7-25dd95eb5263)
+
+> SRR4342137.2_fastqc
 
 The second sequence of the pair is worse than the first, specifically in base quality and GC content.
 
@@ -83,7 +122,15 @@ Per Base Sequence Content:
 Per Sequence GC Content:
 - A normal GC distribution follows the expected pattern for the species or sample type. Here it is good enough.
 
-> SRR4342139.1_fastqc / SRR4342139.2_fastqc
+---------------------
+
+![SRR4342139_1_trimmed_fastqc](https://github.com/user-attachments/assets/7888ca17-5444-4832-b777-796163bd963a)
+
+> SRR4342139.1_fastqc 
+
+![SRR4342139_2_trimmed_fastqc](https://github.com/user-attachments/assets/5faa299e-8d19-4703-81d2-aabbb426848d)
+
+> SRR4342139.2_fastqc
 
 Per Base Sequence Quality:
 - The quality scores across all bases appear good because they are mostly above Q30 (green zone). Indicating that trimming provides better results.
