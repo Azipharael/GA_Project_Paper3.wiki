@@ -1,133 +1,105 @@
-Paper 3
+# 1. What are “dead zones” in the Gulf of Mexico, and what aspects did the authors focus on?
 
-# Gulf of Mexico "Dead Zone" Metagenomic Study — Summary and Practical Workflow
-
-## 1. What are “dead zones” in the Gulf of Mexico, and what aspects did the authors focus on?
-
-- **Dead zones** are marine areas with dissolved oxygen (DO) levels below 2 mg/L, making them inhospitable to most marine life.
-- The **northern Gulf of Mexico (nGOM)** experiences seasonal hypoxia due to nutrient runoff (nitrogen, phosphorus) from rivers like the Mississippi, causing algal blooms.
-- When algae die, microbial decomposition consumes oxygen, creating hypoxic zones.
+- **Dead zones** are hypoxic areas (DO < 2 mg/L) in marine environments.
+- In the **northern Gulf of Mexico (nGOM)**, nutrient runoff (especially nitrogen) causes algal blooms → decomposition → oxygen depletion.
 - The study focused on:
-  - The role of **uncultivated bacterioplankton lineages** (MGII, SAR406, SAR202, and others).
-  - Understanding **biogeochemical cycling** and **metabolic activity** of microbes during hypoxia.
-  - Using **metagenomics and metatranscriptomics** to link taxonomy to function.
+  - Microbial roles during hypoxia using **genome-resolved metagenomics**.
+  - Metabolic potential and activity of **uncultivated lineages** (e.g., MGII, SAR406, SAR202).
+  - **Carbon, nitrogen, and sulfur cycling** during low oxygen events.
 
 ---
 
-## 2. What sequencing data were used and why?
+# 2. What sequencing data were used for genome assembly? Why more than one type?
 
-- **Metagenomic DNA sequencing**: For reconstructing microbial genomes.
-- **Metatranscriptomic RNA sequencing**: For assessing gene expression and metabolic activity.
-- Using both allows:
-  - Detection of what microbes are present (DNA),
-  - Identification of which genes are **active** (RNA),
-  - **Functionally linking community composition to ecological processes**.
-
----
-
-## 3. Will using a subset of the data influence lab results?
-
-- **Yes**, to some extent:
-  - A subset may miss rare taxa or underestimate diversity.
-  - Loss of low-abundance functions or expression profiles is possible.
-  - However, focused questions on dominant species or major pathways can still be addressed effectively.
-  - Proper subset selection is key to maintaining **representative conclusions**.
+- **Types of data used**:
+  - Metagenomic **DNA** (assembled into MAGs).
+  - Metatranscriptomic **RNA** (for gene expression).
+- **Why both?**
+  - **DNA** reveals potential functions (genes).
+  - **RNA** reveals active functions (expressed genes).
+  - Combines structure with function.
 
 ---
 
-## 4. What is read trimming and why is it important?
+# 3. Will using a subset of the data affect our lab results?
 
-- **Read trimming** involves:
-  - Removing low-quality bases and adapter sequences,
-  - Filtering out short or ambiguous reads.
-- **Why it matters**:
-  - Improves accuracy of **assembly**, **binning**, and **mapping**,
-  - Reduces sequencing artifacts and computational noise.
+- **Yes**, potential impacts include:
+  - Missing rare or low-abundance taxa.
+  - Reduced resolution in expression analysis.
+- **However**, your pipeline includes both DNA and RNA workflows. If the subset is well-chosen, you’ll still obtain meaningful taxonomic and functional insights, especially for dominant groups.
 
 ---
 
-## 5. What is the first major step? How is metagenome assembly different from eukaryotic genome assembly?
+# 4. What is read trimming and why is it useful?
 
-- **First major step**: Quality filtering and **assembly of reads** into contigs.
+- **Performed using**: `Trimmomatic` (Step 2).
+- **Purpose**:
+  - Removes adapters and low-quality bases.
+  - Improves **assembly**, **mapping**, and **expression quantification**.
+  - Ensures only high-quality reads are passed downstream.
+
+---
+
+# 5. What is the first major step? How is metagenome assembly different from eukaryotic genome assembly?
+
+- First major step: **Quality control** (FastQC) → **Assembly** (MEGAHIT).
 - Differences:
-  - Metagenomic data is from **mixed species**.
-  - Assemblers must handle **heterogeneous coverage**, **strain-level variation**, and **repetitive elements**.
-  - Requires **binning** to separate contigs into individual genomes (MAGs).
+  - Metagenomes are mixed-community samples.
+  - Requires **de novo assembly** with uneven coverage.
+  - Tools like **MEGAHIT** can handle mixed-species input efficiently.
 
 ---
 
-## 6. What is binning and what are the steps involved?
+# 6. What is binning and what steps are involved?
 
-- **Binning**: Grouping assembled contigs into MAGs (metagenome-assembled genomes).
-- **Steps**:
-  1. Fragment contigs for analysis.
-  2. Cluster by:
-     - Tetranucleotide frequency,
-     - GC content,
-     - Coverage across samples.
-  3. Visualize with ESOM maps or use automatic binning tools (e.g., MetaBAT, MaxBin).
-  4. **Quality control** using CheckM (for completeness & contamination).
+- **Binning** = grouping contigs into draft genomes (MAGs).
+- You used **MetaBAT2** (Steps 6–6.2).
+- Steps:
+  1. Cluster contigs by tetranucleotide frequency and coverage.
+  2. Perform multiple rounds to refine bins.
+  3. Assess with **CheckM** for completeness and contamination.
 
 ---
 
-## 7. How are genomes assigned to taxonomic units?
+# 7. How are genomes assigned to taxonomic units?
 
-- **Methods**:
-  - **Concatenated ribosomal protein trees** (low horizontal gene transfer).
-  - **16S rRNA gene comparison** via BLAST.
-  - Tools used:
-    - **CheckM** (marker gene analysis),
-    - **AAI (Average Amino Acid Identity)** for clade/subclade classification.
-    - **Phylosift**, **RAxML**, and **FastTree2** for phylogenetic inference.
+- You used **GTDB-Tk** (Step 8).
+- Steps:
+  - Uses **marker genes** and a reference tree to place genomes.
+  - Provides taxonomic ranks from domain to genus/species.
+  - More accurate than 16S-only approaches.
 
 ---
 
-## 8. What metabolic functions were found, and how to analyze them?
+# 8. What are the metabolic functions discovered in the study? How would you analyze them?
 
-- **Observed functions**:
-  - **Aerobic respiration** (cytochrome c oxidase),
-  - **Anaerobic pathways**:
-    - DNRA (dissimilatory nitrate reduction),
-    - Sulfur reduction,
-    - Nitrous oxide reduction.
-  - **Carbon metabolism**:
-    - Complex carbohydrate degradation (cellulose, chitin, algal polysaccharides),
-    - Active **CAZy (Carbohydrate-Active enzyme)** gene expression.
+- **Discovered functions**:
+  - Aerobic & anaerobic respiration (e.g., nitrate, nitrite, sulfur reduction).
+  - Complex carbohydrate degradation (e.g., chitin, algal polysaccharides).
+  - CAZy enzyme activity and expression.
 
-- **Practical steps to analyze**:
-  1. Annotate bins (e.g., with **Prokka** or **DRAM**).
-  2. Search for key metabolic genes (e.g., nitrate reductase, sulfur reductase).
-  3. Map metatranscriptomic reads to genes (e.g., with **BWA**, **featureCounts**).
-  4. Visualize expression (e.g., **RPKM** heatmaps).
-  5. Use pathway databases (e.g., **KEGG**, **MetaCyc**) for interpretation.
+- **Your analysis workflow**:
+  1. Annotate MAGs with **Prokka** (Step 9).
+  2. Map RNA reads to MAGs using **BWA** (Step 10).
+  3. Quantify gene expression with **HTSeq** (Step 11).
+  4. Identify active pathways via gene hits and RPKM data.
 
 ---
 
-## 9. Suggested Working Directory Structure
+## 🗂️ Pipeline Steps
 
-```bash
-GA_Project/
-├── data/
-│   ├── raw_reads/
-│   │   ├── sample1_R1.fastq.gz
-│   │   └── sample1_R2.fastq.gz
-│   └── metadata/
-├── qc/
-│   ├── trimmed_reads/
-│   └── fastqc_reports/
-├── assembly/
-│   └── contigs.fasta
-├── binning/
-│   ├── bins/
-│   └── binning_stats/
-├── annotation/
-│   └── prokka_output/
-├── taxonomy/
-│   └── checkm/
-├── expression/
-│   ├── mapped_reads/
-│   └── gene_expression_tables/
-├── results/
-│   └── metabolic_profiles/
-└── scripts/
-    └── analysis_pipeline.nf
+```text
+Step 1   - FastQC on trimmed DNA and untrimmed RNA
+Step 2   - Trimmomatic on RNA reads
+Step 3   - FastQC on trimmed RNA
+Step 4   - First Megahit DNA Assembly
+Step 4.1 - Second Megahit Assembly (optimized)
+Step 5   - QUAST quality check of DNA assembly
+Step 6   - First MetaBAT Binning
+Step 6.1 - Second MetaBAT Binning
+Step 6.2 - Third MetaBAT Binning
+Step 7   - CheckM QC on Metabat bins
+Step 8   - GTDB-Tk taxonomic assignment of MAGs
+Step 9   - MAG annotation using Prokka
+Step 10  - RNA mapping to MAGs using BWA
+Step 11  - Gene expression quantification using HTSeq
