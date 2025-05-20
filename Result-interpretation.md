@@ -416,12 +416,10 @@ In the Dead Zone paper, adaptation to low oxygen is a crucial factor. Groups lik
 
 For your bins, it would be insightful to check for genes related to oxygen tolerance, alternative electron acceptors (like nitrate or sulfate), and carbon metabolism pathways.
 
-# Interpretation of HTSeq Data in Context of Thrash et al. (2017)
-
-## Key Findings
+# Some interpretations
 
 1. **Taxonomic Parallels**  
-   The high-coverage genes in your dataset belong to phyla (*Planctomycetota*, *Actinomycetota*, *Pseudomonadota*, *Marinisomatota*, *Nitrospinota*) that functionally mirror the "microbial dark matter" lineages studied in the Gulf of Mexico dead zone (SAR406, SAR202, MGII). This suggests your metagenomes capture similar ecological specialists adapted to low-oxygen conditions.
+   The high-coverage genes in your dataset belong to phyla (*Planctomycetota*, *Actinomycetota*, *Pseudomonadota*, *Marinisomatota*, *Nitrospinota*) that functionally mirror the "microbial dark matter" lineages studied in the Gulf of Mexico dead zone (SAR406, SAR202, MGII). This suggests the metagenomes capture similar ecological specialists adapted to low-oxygen conditions.
 
 2. **Metabolic Overlaps**  
    - **Nitrogen/Sulfur Cycling**:  
@@ -430,10 +428,10 @@ For your bins, it would be insightful to check for genes related to oxygen toler
      *Actinomycetota* and *Planctomycetota* likely degrade complex organic matter (e.g., via GH13, GH23 CAZymes), paralleling SAR202's function in algal detritus breakdown.  
 
 3. **Oxygen Adaptations**  
-   The coexistence of aerobic and anaerobic metabolic potentials in your dataset (e.g., cytochrome oxidases in *Marinisomatota*) aligns with the paper's observation of facultative anaerobes like SAR406 that express respiratory genes across oxygen gradients. This indicates niche partitioning by redox flexibility.
+   The coexistence of aerobic and anaerobic metabolic potentials in the dataset (e.g., cytochrome oxidases in *Marinisomatota*) aligns with the paper's observation of facultative anaerobes like SAR406 that express respiratory genes across oxygen gradients. This indicates niche partitioning by redox flexibility.
 
 4. **Ecological Implications**  
-   Your data reflects the paper's central finding: uncultivated lineages drive biogeochemical cycling in hypoxia through:  
+   The data reflects the paper's central finding: uncultivated lineages drive biogeochemical cycling in hypoxia through:  
    - **Substrate specialization** (e.g., *Actinomycetota* for complex carbon)  
    - **Redox versatility** (e.g., *Pseudomonadota* for DNRA/sulfur reduction)  
    - **Microniche adaptation** (e.g., microaerobic metabolisms in *Planctomycetota*)
