@@ -4,7 +4,7 @@ Quality control (QC) ensures the integrity and usability of sequencing data befo
 
 RNA QC evaluates the readiness of transcriptomic data for downstream analyses like differential expression and assembly. Unlike DNA, RNA reads are often more variable, particularly at the 3' end due to fragmentation and library preparation biases.
 
-**DNA trimmed QC**
+## **DNA trimmed QC**
 
 ![SRR4342133_1 paired trimmed_fastqc](https://github.com/user-attachments/assets/4022fc70-9eaa-42d5-b7dd-c0b12ca6a8f2)
 
@@ -50,7 +50,7 @@ Per Sequence GC Content:
 
 Overall, the DNA sequences are of high quality, suitable for reliable genome assembly. The even base content and strong GC distribution reflect accurate sequencing, although slight GC skewing should be monitored for contamination.
 
-**RNA untrimmed QC**
+## **RNA untrimmed QC**
 
 ![SRR4342137 1_fastqc](https://github.com/user-attachments/assets/9cfa9975-f81b-4e1b-8dea-8143c243e3ed)
 
@@ -98,7 +98,7 @@ Per Sequence GC Content:
 
 While RNA data shows 3' end degradation, trimming and filtering steps are expected to resolve this. The base content fluctuations and slight GC overrepresentation should be monitored during the trimming process.
 
-**RNA trimmed QC**
+## **RNA trimmed QC**
 
 ![SRR4342137_1_trimmed_fastqc](https://github.com/user-attachments/assets/b61a5e67-23fd-478a-96e9-ba41b2902a1f)
 
