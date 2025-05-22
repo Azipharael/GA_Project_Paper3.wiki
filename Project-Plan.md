@@ -1,75 +1,82 @@
 # Paper 3
 
-## Analyses that we will perform:
-________________________________________
+## Analyses Overview
 
 ### Preprocessing
 
-Reads Quality Control – FastQC
+**Step 1 - FastQC on DNA Trimmed and RNA Untrimmed Reads**
+- Run FastQC on DNA trimmed reads
+- Run FastQC on RNA untrimmed reads
+> Assess base quality, GC content, adapter contamination, and duplication.
 
-1. Run on DNA trimmed reads.
+**Step 2 - Trimmomatic on RNA Untrimmed**
+> Remove adapters and low-quality bases from RNA reads.
 
-2. Run on RNA untrimmed reads.
+**Step 3 - FastQC on RNA Trimmed**
+> Confirm trimming effectiveness with post-trim QC.
 
-> Assess the quality of raw sequencing reads, including base quality, GC content, adapter contamination, and sequence duplication.
-
-3. Reads Trimming – Trimmomatic
-
-> Clean RNA reads by removing low-quality bases and sequencing adapters to ensure reliable downstream analysis.
-Post-Trimming Quality Control – FastQC
-
-4. Reassess RNA reads after trimming to confirm that quality issues have been resolved.
+________________________________________
 
 ### DNA Assembly and Binning
 
-1. DNA Assembly – MEGAHIT
+**Step 4 - First MEGAHIT DNA Assembly**
+> Assemble DNA reads into contigs optimized for metagenomes.
 
-> Assemble high-quality DNA reads into longer contigs using an optimized algorithm for complex metagenomic data.
+**Step 4.1 - Second MEGAHIT Assembly (optional)**
+> Improve assembly if needed (it was needed).
 
-2. Assembly Quality Control – CheckM / Quast
+**Step 5 - QUAST for Assembly Quality**
+> Assess N50, GC content, number of contigs, etc.
 
-> Evaluate the assembly’s completeness, contamination, and structural metrics like N50 to ensure high-quality genome recovery.
+**Step 6 - MetaBAT2 Genome Binning**
+- Step 6: First binning round
+- Step 6.1: Second binning round
+- Step 6.2: Third binning round
+> Cluster contigs into MAGs based on sequence composition and coverage.
 
-3. Read Mapping for Binning
+**Step 7 - CheckM for Bin Quality**
+> Evaluate completeness and contamination using lineage-specific markers.
 
-> Align cleaned DNA reads back to the assembled contigs to determine coverage depth, which helps distinguish different genomes in the community.
+________________________________________
 
-4. Genome Binning – Metabat2
+### Phylogenetic Placement
 
-> Group contigs into individual genome bins based on sequence composition and read coverage patterns.
+**Step 8 - GTDB-Tk Phylogenetic Assignment**
+> Assign taxonomy and build a tree using reference genomes.
 
-5. Genome Bin Quality Assessment – CheckM
-
-> Check each genome bin for completeness and contamination using lineage-specific marker genes.
-
-### Phylogeny
-
-1. Ribosomal Marker Identification – Phylosift
-
-> Identify conserved ribosomal protein genes from bins for phylogenetic tree construction.
-Phylogenetic Tree Building – RAxML or GTDB-Tk
-
-> Construct a genome-based tree to determine evolutionary relationships and assign taxonomy to uncultivated microbial lineages.
+________________________________________
 
 ### Genome Annotation
 
-1. Structural and Functional Annotation – Prokka
+**Step 9 - Prokka for Structural & Functional Annotation**
+> Predict genes, rRNAs, tRNAs and annotate functions.
 
-> Predict genes, rRNAs, tRNAs, and assign preliminary function to each gene in a bin.
-Functional Enrichment – eggNOG-mapper
-
-> Map genes to functional databases (e.g., KEGG, COG) to infer pathways and potential metabolic roles.
-
-### Activity Analysis (Metatranscriptomics)
-
-1. RNA Read Mapping
-
-> Map RNA reads back to the genome bins to identify which genes are being actively transcribed in each environmental condition.
-
-2. Gene Expression Quantification – featureCounts / HTSeq
-
-> Count how many RNA reads align to each gene to quantify transcriptional activity across different environmental samples.
 ________________________________________
+
+### Metatranscriptomics (Activity Analysis)
+
+**Step 10 - RNA Read Mapping to MAGs using BWA**
+> Map RNA reads to genome bins.
+
+**Step 11 - Gene Expression Quantification with HTSeq**
+> Count mapped reads per gene to quantify transcriptional activity.
+
+________________________________________
+
+## Data Overview
+
+### Sequencing Platforms
+
+- **DNA**: Illumina HiSeq 2000, paired-end 100 bp, 180 bp insert
+- **RNA**: Illumina HiSeq 2000, paired-end 100 bp, rRNA-depleted
+
+### Data Types
+
+- **Metagenomics (DNA)**: Whole-genome shotgun sequencing
+- **Metatranscriptomics (RNA)**: mRNA sequencing for in situ expression analysis
+
+________________________________________
+
 
 ## Time Frame and Checkpoints
 
@@ -92,7 +99,9 @@ Estimated Time per Step (based on the paper’s appendix):
 •	RNA mapping and quantification: 1–3 hours per sample
 
 •	Phylogenetic placement: several hours depending on size
+
 ________________________________________
+
 
 ## Type of Data
 
