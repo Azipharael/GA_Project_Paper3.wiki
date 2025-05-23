@@ -473,8 +473,8 @@ Environmental datasets often show a high percentage (30–60%) of expressed gene
 
 ---
 
-### Summary
+### Conclusion
 
-- High coverage of hypothetical proteins likely represents **important but uncharacterized biological functions** rather than noise.
-- Suggests these genes are **critical for survival and adaptation** in the sampled environment.
-- These genes are **prime targets for future functional characterization**, possibly revealing new pathways or mechanisms.
+The second assembly produced high-quality MAGs from key microbial lineages like Pseudomonadota and Nitrospinota, known for roles in nitrogen and sulfur cycling. Gene content and expression patterns—such as ferredoxin-dependent glutamate synthase, RuBisCO, and redox-sensing kinases indicate metabolic versatility and adaptation to low-oxygen conditions.
+
+These findings align with the study (e.g., SAR406, SAR202) and support the presence of redox-adapted, functionally diverse microbes in hypoxic marine environments. High expression of hypothetical proteins suggests novel functions important for survival under environmental stress.
