@@ -102,22 +102,6 @@ Estimated Time per Step (based on the paper’s appendix):
 
 ________________________________________
 
-
-## Type of Data
-
-Sequencing Technologies
-
-> DNA: Illumina HiSeq 2000, paired-end 100 bp reads, 180 bp insert size
-
-> RNA: Illumina HiSeq 2000, paired-end 100 bp reads, after rRNA depletion
-
-Data Type
-
-> Metagenomics (DNA): Whole-genome shotgun sequencing of microbial communities
-
-> Metatranscriptomics (RNA): Sequencing of community mRNA to assess gene expression in situ
-________________________________________
-
 Biological Source:
 
 •	Environment: Northern Gulf of Mexico (nGOM) hypoxic coastal zone
